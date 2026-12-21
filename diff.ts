@@ -16,13 +16,15 @@ const parsePrUrl = (input: string | undefined) => {
   return { owner, repo, pr };
 }
 
-const { owner, repo, pr } = parsePrUrl(process.argv[2]);
+export const fetchDiff = async (prUrl: string | undefined): Promise<string> => {
+  const { owner, repo, pr } = parsePrUrl(prUrl);
 
-const res = await fetch(
-  `https://api.github.com/repos/${owner}/${repo}/pulls/${pr}`,
-  { headers: { Accept: "application/vnd.github.diff" } }
-);
-if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+  const res = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}/pulls/${pr}`,
+    { headers: { Accept: "application/vnd.github.diff" } },
+  );
+  if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+  return await res.text();
+};
 
-console.log(await res.text());
 export {};
