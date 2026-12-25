@@ -4,7 +4,7 @@ const fail: (message: string) => never = (message) => {
 };
 
 const parsePrUrl = (input: string | undefined) => {
-  if (!input) fail("Usage: npx tsx diff.ts <GitHub PR URL>");
+  if (!input) fail("Usage: npx tsx main.ts <GitHub PR URL>");
   if (!URL.canParse(input)) fail(`Invalid URL: ${input}`);
 
   const { hostname, pathname } = new URL(input);

@@ -15,14 +15,14 @@ export const CommentSchema = z.object({
     "medium: should fix but does not block merge, e.g. slow code, missing error handling or tests. " +
     "low: optional, e.g. naming, formatting"
   ),
-  comment: z.string().min(1)
-    .describe("What the problem is, why it matters, and how to fix it"),
+  comment: z.string().min(1).describe("What the problem is, why it matters, and how to fix it."),
+  isRealProblem: z.boolean().describe("Indicates whether the comment is a real problem that requires fixing."+
+    "False if the comment only describes or approves a change"),
 });
 
 export const ReviewSchema = z.object({
   summary: z.string().min(1).describe("summarize what function is changed in the diff. which module or files have changes") ,
-  comments: z.array(CommentSchema)
-  .describe("Problems found in the diff. Empty array if there are none; do not invent problems"),
+  comments: z.array(CommentSchema).describe("Problems found in the diff. Empty array if there are none; do not invent problems."),
 });
 
 export type Review = z.infer<typeof ReviewSchema>;
